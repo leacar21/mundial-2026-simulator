@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# ⚽ Simulador Mundial 2026
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Un simulador interactivo y estadístico del próximo Mundial de Fútbol 2026, diseñado para gestionar el nuevo formato de **48 selecciones** en Estados Unidos, Canadá y México.
 
-Currently, two official plugins are available:
+## 🚀 Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Formato 2026:** Configurado con 48 selecciones divididas en 12 grupos de 4.
+- **Simulación Completa:** Desde la fase de grupos hasta la Gran Final, pasando por la nueva ronda de dieciseisavos de final.
+- **Ajuste de Ratings:** Personaliza el nivel de cada selección para ver cómo influye en sus probabilidades de éxito.
+- **Simulación Masiva (Monte Carlo):** Ejecuta el torneo miles de veces para obtener probabilidades estadísticas de quién será el campeón.
+- **Visualización de Brackets:** Cuadro eliminatorio interactivo para seguir el camino a la gloria.
 
-## React Compiler
+## 🛠️ Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Este proyecto utiliza un stack moderno para garantizar rendimiento y una experiencia de usuario fluida:
 
-## Expanding the ESLint configuration
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/) (o CSS Vanilla según configuración)
+- [Lucide React](https://lucide.dev/) para iconografía
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Instalación y Uso
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Clonar el repositorio:**
+   ```bash
+   git clone git@github.com:leacar21/mundial-2026-simulator.git
+   cd mundial-2026-simulator
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2. **Instalar dependencias:**
+   ```bash
+   npm install
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+3. **Iniciar en modo desarrollo:**
+   ```bash
+   npm run dev
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+4. **Construir para producción:**
+   ```bash
+   npm run build
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📊 Motor de Simulación
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+El motor de simulación utiliza algoritmos basados en la diferencia de *rating* entre equipos para calcular la probabilidad de goles, incorporando factores de aleatoriedad controlada para reflejar la naturaleza impredecible del fútbol.
+
+---
+Desarrollado por [leacar21](https://github.com/leacar21)
